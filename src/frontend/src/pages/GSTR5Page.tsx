@@ -1,7 +1,16 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import PageStepper from "../components/common/PageStepper";
 import PageTitle from "../components/common/PageTitle";
 import Breadcrumb from "../components/layout/Breadcrumb";
+
+const GSTR5_STEPS = [
+  { label: "Outward Supplies" },
+  { label: "Imports" },
+  { label: "Amendments" },
+  { label: "Tax Paid" },
+  { label: "Refund" },
+];
 
 export default function GSTR5Page() {
   const [period, setPeriod] = useState("January 2024");
@@ -91,30 +100,11 @@ export default function GSTR5Page() {
           </div>
         </div>
 
-        <div className="flex gap-2 mb-4">
-          {[1, 2, 3, 4, 5].map((s) => (
-            <button
-              type="button"
-              key={s}
-              onClick={() => setStep(s)}
-              className={`px-4 py-2 text-xs rounded font-medium border ${
-                step === s
-                  ? "bg-gov-navy text-white border-gov-navy"
-                  : "bg-white text-gray-600 border-gray-300 hover:border-gov-navy"
-              }`}
-            >
-              {
-                [
-                  "Outward Supplies",
-                  "Imports",
-                  "Amendments",
-                  "Tax Paid",
-                  "Refund",
-                ][s - 1]
-              }
-            </button>
-          ))}
-        </div>
+        <PageStepper
+          steps={GSTR5_STEPS}
+          currentStep={step}
+          onStepClick={setStep}
+        />
 
         <div className="bg-white border border-gray-200 rounded shadow-sm">
           <div className="px-4 py-3 bg-gov-light border-b border-gray-200">

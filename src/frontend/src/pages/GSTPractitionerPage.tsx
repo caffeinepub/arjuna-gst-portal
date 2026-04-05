@@ -1,14 +1,16 @@
 import { useState } from "react";
 import { toast } from "sonner";
+import PageStepper from "../components/common/PageStepper";
 import PageTitle from "../components/common/PageTitle";
+import ScrollableTable from "../components/common/ScrollableTable";
 import Breadcrumb from "../components/layout/Breadcrumb";
 
-const steps = [
-  "Basic Details",
-  "Qualification",
-  "Experience",
-  "Client Enrollment",
-  "Verification",
+const STEPS = [
+  { label: "Basic Details" },
+  { label: "Qualification" },
+  { label: "Experience" },
+  { label: "Client Enrollment" },
+  { label: "Verification" },
 ];
 
 export default function GSTPractitionerPage() {
@@ -52,7 +54,7 @@ export default function GSTPractitionerPage() {
             title="GST Practitioner Dashboard"
             subtitle="Manage enrolled clients and filings"
           />
-          <div className="grid grid-cols-4 gap-4 mb-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
             {[
               { label: "Enrolled Clients", val: "2" },
               { label: "Returns Filed (FY)", val: "24" },
@@ -74,65 +76,69 @@ export default function GSTPractitionerPage() {
             <div className="px-4 py-3 bg-gov-navy text-white text-sm font-semibold">
               Enrolled Clients
             </div>
-            <table className="w-full text-xs">
-              <thead>
-                <tr className="bg-gov-light">
-                  {[
-                    "GSTIN",
-                    "Legal Name",
-                    "Authorization Status",
-                    "Enrolled From",
-                    "Actions",
-                  ].map((h) => (
-                    <th
-                      key={h}
-                      className="border border-gray-300 px-3 py-2 text-left"
-                    >
-                      {h}
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {clients.map((c, i) => (
-                  <tr
-                    key={c.gstin}
-                    className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}
-                  >
-                    <td className="border border-gray-200 px-3 py-2 font-mono">
-                      {c.gstin}
-                    </td>
-                    <td className="border border-gray-200 px-3 py-2">
-                      {c.name}
-                    </td>
-                    <td className="border border-gray-200 px-3 py-2">
-                      <span className="bg-green-100 text-green-700 px-2 py-0.5 rounded">
-                        Authorized
-                      </span>
-                    </td>
-                    <td className="border border-gray-200 px-3 py-2">
-                      {c.from}
-                    </td>
-                    <td className="border border-gray-200 px-3 py-2">
-                      <button
-                        type="button"
-                        onClick={() => toast.info(`File return for ${c.name}`)}
-                        className="text-xs text-blue-600 hover:underline mr-2"
+            <ScrollableTable>
+              <table className="w-full text-xs">
+                <thead>
+                  <tr className="bg-gov-light">
+                    {[
+                      "GSTIN",
+                      "Legal Name",
+                      "Authorization Status",
+                      "Enrolled From",
+                      "Actions",
+                    ].map((h) => (
+                      <th
+                        key={h}
+                        className="border border-gray-300 px-3 py-2 text-left whitespace-nowrap"
                       >
-                        File Return
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => toast.info("View details")}
-                        className="text-xs text-gray-600 hover:underline"
-                      >
-                        View
-                      </button>
-                    </td>
+                        {h}
+                      </th>
+                    ))}
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {clients.map((c, i) => (
+                    <tr
+                      key={c.gstin}
+                      className={i % 2 === 0 ? "bg-white" : "bg-gray-50"}
+                    >
+                      <td className="border border-gray-200 px-3 py-2 font-mono whitespace-nowrap">
+                        {c.gstin}
+                      </td>
+                      <td className="border border-gray-200 px-3 py-2 whitespace-nowrap">
+                        {c.name}
+                      </td>
+                      <td className="border border-gray-200 px-3 py-2">
+                        <span className="bg-green-100 text-green-700 px-2 py-0.5 rounded whitespace-nowrap">
+                          Authorized
+                        </span>
+                      </td>
+                      <td className="border border-gray-200 px-3 py-2 whitespace-nowrap">
+                        {c.from}
+                      </td>
+                      <td className="border border-gray-200 px-3 py-2">
+                        <button
+                          type="button"
+                          onClick={() =>
+                            toast.info(`File return for ${c.name}`)
+                          }
+                          className="text-xs text-blue-600 hover:underline mr-2 whitespace-nowrap"
+                        >
+                          File Return
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => toast.info("View details")}
+                          className="text-xs text-gray-600 hover:underline whitespace-nowrap"
+                        >
+                          View
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </ScrollableTable>
           </div>
         </div>
       </div>
@@ -147,42 +153,16 @@ export default function GSTPractitionerPage() {
           subtitle="Register as a GST Practitioner to file returns on behalf of taxpayers"
         />
 
-        {/* Stepper */}
-        <div className="flex items-center mb-6">
-          {steps.map((s, i) => (
-            <div key={s} className="flex items-center">
-              <div
-                className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold border-2 ${
-                  i < step
-                    ? "bg-green-500 border-green-500 text-white"
-                    : i === step
-                      ? "bg-gov-navy border-gov-navy text-white"
-                      : "bg-white border-gray-300 text-gray-400"
-                }`}
-              >
-                {i < step ? "✓" : i + 1}
-              </div>
-              <span
-                className={`ml-2 text-xs ${i === step ? "font-bold text-gov-navy" : "text-gray-400"}`}
-              >
-                {s}
-              </span>
-              {i < steps.length - 1 && (
-                <div
-                  className={`mx-3 h-0.5 w-8 ${i < step ? "bg-green-500" : "bg-gray-200"}`}
-                />
-              )}
-            </div>
-          ))}
-        </div>
+        {/* PageStepper — 1-based so add 1 to step (0-based) */}
+        <PageStepper steps={STEPS} currentStep={step + 1} />
 
         <div className="bg-white border border-gray-200 rounded shadow-sm">
           <div className="px-4 py-3 bg-gov-navy text-white text-sm font-semibold">
-            {steps[step]}
+            {STEPS[step].label}
           </div>
           <div className="p-4">
             {step === 0 && (
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label
                     htmlFor="f1-full-name"
@@ -213,14 +193,11 @@ export default function GSTPractitionerPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="f3-date-of-birth"
-                    className="text-xs text-gray-600"
-                  >
+                  <label htmlFor="f3-dob" className="text-xs text-gray-600">
                     Date of Birth *
                   </label>
                   <input
-                    id="f3-date-of-birth"
+                    id="f3-dob"
                     type="date"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.dob}
@@ -230,14 +207,11 @@ export default function GSTPractitionerPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="f4-email-id"
-                    className="text-xs text-gray-600"
-                  >
+                  <label htmlFor="f4-email" className="text-xs text-gray-600">
                     Email ID *
                   </label>
                   <input
-                    id="f4-email-id"
+                    id="f4-email"
                     type="email"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.email}
@@ -247,14 +221,11 @@ export default function GSTPractitionerPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="f5-mobile-number"
-                    className="text-xs text-gray-600"
-                  >
+                  <label htmlFor="f5-mobile" className="text-xs text-gray-600">
                     Mobile Number *
                   </label>
                   <input
-                    id="f5-mobile-number"
+                    id="f5-mobile"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.mobile}
                     onChange={(e) =>
@@ -278,16 +249,13 @@ export default function GSTPractitionerPage() {
               </div>
             )}
             {step === 1 && (
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label
-                    htmlFor="f7-qualification"
-                    className="text-xs text-gray-600"
-                  >
+                  <label htmlFor="f7-qual" className="text-xs text-gray-600">
                     Qualification *
                   </label>
                   <select
-                    id="f7-qualification"
+                    id="f7-qual"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.qualification}
                     onChange={(e) =>
@@ -303,14 +271,11 @@ export default function GSTPractitionerPage() {
                   </select>
                 </div>
                 <div>
-                  <label
-                    htmlFor="f8-enrollment-reg-number"
-                    className="text-xs text-gray-600"
-                  >
+                  <label htmlFor="f8-enroll" className="text-xs text-gray-600">
                     Enrollment/Reg. Number
                   </label>
                   <input
-                    id="f8-enrollment-reg-number"
+                    id="f8-enroll"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.enrollNo}
                     onChange={(e) =>
@@ -318,15 +283,15 @@ export default function GSTPractitionerPage() {
                     }
                   />
                 </div>
-                <div className="col-span-2">
+                <div className="col-span-1 sm:col-span-2">
                   <label
-                    htmlFor="f9-practice-area"
+                    htmlFor="f9-practice"
                     className="text-xs text-gray-600"
                   >
                     Practice Area
                   </label>
                   <input
-                    id="f9-practice-area"
+                    id="f9-practice"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.practiceArea}
                     onChange={(e) =>
@@ -337,16 +302,13 @@ export default function GSTPractitionerPage() {
               </div>
             )}
             {step === 2 && (
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label
-                    htmlFor="f10-years-of-experience"
-                    className="text-xs text-gray-600"
-                  >
+                  <label htmlFor="f10-exp" className="text-xs text-gray-600">
                     Years of Experience *
                   </label>
                   <input
-                    id="f10-years-of-experience"
+                    id="f10-exp"
                     type="number"
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.yrsExp}
@@ -355,15 +317,12 @@ export default function GSTPractitionerPage() {
                     }
                   />
                 </div>
-                <div className="col-span-2">
-                  <label
-                    htmlFor="f11-address"
-                    className="text-xs text-gray-600"
-                  >
+                <div className="col-span-1 sm:col-span-2">
+                  <label htmlFor="f11-addr" className="text-xs text-gray-600">
                     Address *
                   </label>
                   <textarea
-                    id="f11-address"
+                    id="f11-addr"
                     rows={3}
                     className="w-full border border-gray-300 rounded px-2 py-1.5 text-sm mt-1"
                     value={form.address}
@@ -425,7 +384,7 @@ export default function GSTPractitionerPage() {
                 Previous
               </button>
             )}
-            {step < steps.length - 1 ? (
+            {step < STEPS.length - 1 ? (
               <button
                 type="button"
                 onClick={() => setStep((s) => s + 1)}

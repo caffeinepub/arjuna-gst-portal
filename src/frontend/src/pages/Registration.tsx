@@ -1,21 +1,22 @@
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { CheckCircle, ChevronRight } from "lucide-react";
+import { CheckCircle } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
+import PageStepper from "../components/common/PageStepper";
 import PageTitle from "../components/common/PageTitle";
 import SectionCard from "../components/common/SectionCard";
 import { businessTypes, stateCodes } from "../data/constants";
 import { hsnCodes } from "../data/hsnCodes";
 
 const steps = [
-  { id: 1, label: "Business Details" },
-  { id: 2, label: "Business Type" },
-  { id: 3, label: "Principal Place" },
-  { id: 4, label: "Additional Place" },
-  { id: 5, label: "Goods & Services" },
-  { id: 6, label: "Verification" },
+  { label: "Business Details" },
+  { label: "Business Type" },
+  { label: "Principal Place" },
+  { label: "Additional Place" },
+  { label: "Goods & Services" },
+  { label: "Verification" },
 ];
 
 const defaultForm = {
@@ -139,41 +140,7 @@ export default function Registration() {
         subtitle="Apply for GST registration for your business"
       />
 
-      {/* Step indicator */}
-      <div className="flex items-center gap-0 mb-6 overflow-x-auto">
-        {steps.map((step, idx) => (
-          <div key={step.id} className="flex items-center">
-            <div
-              className={`flex items-center gap-2 px-3 py-2 text-xs font-medium whitespace-nowrap rounded-sm ${
-                step.id < currentStep
-                  ? "text-green-600 bg-green-50"
-                  : step.id === currentStep
-                    ? "bg-gov-teal text-white"
-                    : "text-gov-muted bg-gray-50"
-              }`}
-            >
-              <span
-                className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold ${
-                  step.id < currentStep
-                    ? "bg-green-100 text-green-700"
-                    : step.id === currentStep
-                      ? "bg-white text-gov-teal"
-                      : "bg-gray-200 text-gray-500"
-                }`}
-              >
-                {step.id < currentStep ? "✓" : step.id}
-              </span>
-              {step.label}
-            </div>
-            {idx < steps.length - 1 && (
-              <ChevronRight
-                size={14}
-                className="text-gov-muted flex-shrink-0"
-              />
-            )}
-          </div>
-        ))}
-      </div>
+      <PageStepper steps={steps} currentStep={currentStep} />
 
       <SectionCard
         title={`Step ${currentStep}: ${steps[currentStep - 1].label}`}

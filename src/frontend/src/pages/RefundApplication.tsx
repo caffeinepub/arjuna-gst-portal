@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 import { toast } from "sonner";
+import PageStepper from "../components/common/PageStepper";
 import PageTitle from "../components/common/PageTitle";
 import SectionCard from "../components/common/SectionCard";
 import { financialYears, months, refundGrounds } from "../data/constants";
@@ -20,6 +21,12 @@ const supportingDocs = [
   "Statement of invoices (Annexure B)",
   "Statement 3B (export with payment of tax)",
   "CA Certificate (where applicable)",
+];
+
+const REFUND_STEPS = [
+  { label: "Refund Details" },
+  { label: "Bank Details" },
+  { label: "Documents & Declaration" },
 ];
 
 export default function RefundApplication() {
@@ -163,38 +170,7 @@ export default function RefundApplication() {
         subtitle="Apply for GST refund - excess balance, export refunds, and other refund claims"
       />
 
-      {/* Step Indicator */}
-      <div className="flex items-center mb-6 bg-white border border-gov-border rounded-sm p-3">
-        {["Refund Details", "Bank Details", "Documents & Declaration"].map(
-          (s, i) => (
-            <div key={s} className="flex items-center">
-              <div
-                className={`flex items-center gap-2 px-3 py-1 rounded text-xs font-medium ${
-                  step === i + 1
-                    ? "bg-gov-teal text-white"
-                    : step > i + 1
-                      ? "text-green-700"
-                      : "text-gov-muted"
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border-2 ${
-                    step === i + 1
-                      ? "border-white bg-white text-gov-teal"
-                      : step > i + 1
-                        ? "border-green-600 text-green-600"
-                        : "border-gov-border text-gov-muted"
-                  }`}
-                >
-                  {step > i + 1 ? "✓" : i + 1}
-                </span>
-                {s}
-              </div>
-              {i < 2 && <div className="mx-2 text-gov-border">›</div>}
-            </div>
-          ),
-        )}
-      </div>
+      <PageStepper steps={REFUND_STEPS} currentStep={step} />
 
       {step === 1 && (
         <SectionCard title="Step 1: Refund Details">

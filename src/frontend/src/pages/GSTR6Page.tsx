@@ -1,6 +1,14 @@
+import PageStepper from "@/components/common/PageStepper";
 import PageTitle from "@/components/common/PageTitle";
 import { Eye, Info, Send } from "lucide-react";
 import { useState } from "react";
+
+const STEPS = [
+  { label: "ISD Details" },
+  { label: "Credit Received" },
+  { label: "Credit Distributed" },
+  { label: "Preview & Submit" },
+];
 
 const distributionData = [
   {
@@ -53,28 +61,7 @@ export default function GSTR6Page() {
         among branches on a monthly basis.
       </div>
 
-      {/* Steps */}
-      <div className="flex gap-0 mb-6">
-        {[
-          "ISD Details",
-          "Credit Received",
-          "Credit Distributed",
-          "Preview & Submit",
-        ].map((s, i) => (
-          <div
-            key={s}
-            className={`flex-1 text-center py-2 text-xs font-semibold border ${
-              step === i + 1
-                ? "bg-gov-accent text-white border-gov-accent"
-                : step > i + 1
-                  ? "bg-green-600 text-white border-green-600"
-                  : "bg-gov-light text-gov-navy border-gov-border"
-            }`}
-          >
-            {i + 1}. {s}
-          </div>
-        ))}
-      </div>
+      <PageStepper steps={STEPS} currentStep={step} />
 
       {step === 1 && (
         <div className="bg-white border border-gov-border shadow-xs rounded-sm">
@@ -87,7 +74,7 @@ export default function GSTR6Page() {
           <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
               <label
-                htmlFor="field-15"
+                htmlFor="g6-gstin"
                 className="block text-xs font-medium text-gov-text mb-1"
               >
                 GSTIN of ISD <span className="text-red-500">*</span>
@@ -100,7 +87,7 @@ export default function GSTR6Page() {
             </div>
             <div>
               <label
-                htmlFor="field-16"
+                htmlFor="g6-name"
                 className="block text-xs font-medium text-gov-text mb-1"
               >
                 Legal Name
@@ -113,7 +100,7 @@ export default function GSTR6Page() {
             </div>
             <div>
               <label
-                htmlFor="field-17"
+                htmlFor="g6-period"
                 className="block text-xs font-medium text-gov-text mb-1"
               >
                 Tax Period <span className="text-red-500">*</span>
@@ -126,7 +113,7 @@ export default function GSTR6Page() {
             </div>
             <div>
               <label
-                htmlFor="field-18"
+                htmlFor="g6-nature"
                 className="block text-xs font-medium text-gov-text mb-1"
               >
                 Nature of Business
@@ -161,30 +148,32 @@ export default function GSTR6Page() {
             </h2>
           </div>
           <div className="p-4">
-            <table className="gov-table">
-              <thead>
-                <tr>
-                  <th>GSTIN of Supplier</th>
-                  <th>Invoice No.</th>
-                  <th>Invoice Date</th>
-                  <th>Total Credit (₹)</th>
-                  <th>IGST (₹)</th>
-                  <th>CGST (₹)</th>
-                  <th>SGST (₹)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td className="font-mono text-xs">29AABCU9603R1ZY</td>
-                  <td>SVC/2024/100</td>
-                  <td>01-Aug-2024</td>
-                  <td>60,000</td>
-                  <td>60,000</td>
-                  <td>-</td>
-                  <td>-</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="gov-table-wrap overflow-x-auto">
+              <table className="gov-table">
+                <thead>
+                  <tr>
+                    <th>GSTIN of Supplier</th>
+                    <th>Invoice No.</th>
+                    <th>Invoice Date</th>
+                    <th>Total Credit (₹)</th>
+                    <th>IGST (₹)</th>
+                    <th>CGST (₹)</th>
+                    <th>SGST (₹)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td className="font-mono text-xs">29AABCU9603R1ZY</td>
+                    <td>SVC/2024/100</td>
+                    <td>01-Aug-2024</td>
+                    <td>60,000</td>
+                    <td>60,000</td>
+                    <td>-</td>
+                    <td>-</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <div className="mt-4 p-3 bg-gov-light rounded text-sm">
               <strong>Total Credit to Distribute:</strong> ₹60,000 (IGST)
             </div>
@@ -243,38 +232,40 @@ export default function GSTR6Page() {
                 <div className="text-xs text-gov-muted">Balance</div>
               </div>
             </div>
-            <table className="gov-table">
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>GSTIN of Recipient</th>
-                  <th>Branch Name</th>
-                  <th>State</th>
-                  <th>IGST Distributed (₹)</th>
-                  <th>CGST (₹)</th>
-                  <th>SGST (₹)</th>
-                  <th>Total (₹)</th>
-                </tr>
-              </thead>
-              <tbody>
-                {distributionData.map((r, i) => (
-                  <tr key={r.gstin}>
-                    <td>{i + 1}</td>
-                    <td className="font-mono text-xs">{r.gstin}</td>
-                    <td>{r.name}</td>
-                    <td>{r.state}</td>
-                    <td className="text-right">
-                      {r.igst.toLocaleString("en-IN")}
-                    </td>
-                    <td className="text-right">-</td>
-                    <td className="text-right">-</td>
-                    <td className="text-right font-semibold">
-                      {r.total.toLocaleString("en-IN")}
-                    </td>
+            <div className="gov-table-wrap overflow-x-auto">
+              <table className="gov-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>GSTIN of Recipient</th>
+                    <th>Branch Name</th>
+                    <th>State</th>
+                    <th>IGST Distributed (₹)</th>
+                    <th>CGST (₹)</th>
+                    <th>SGST (₹)</th>
+                    <th>Total (₹)</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {distributionData.map((r, i) => (
+                    <tr key={r.gstin}>
+                      <td>{i + 1}</td>
+                      <td className="font-mono text-xs">{r.gstin}</td>
+                      <td>{r.name}</td>
+                      <td>{r.state}</td>
+                      <td className="text-right">
+                        {r.igst.toLocaleString("en-IN")}
+                      </td>
+                      <td className="text-right">-</td>
+                      <td className="text-right">-</td>
+                      <td className="text-right font-semibold">
+                        {r.total.toLocaleString("en-IN")}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
           <div className="px-4 pb-4 flex gap-2">
             <button
@@ -301,45 +292,41 @@ export default function GSTR6Page() {
             <h3 className="font-semibold text-gov-navy mb-3">
               Preview & Submit GSTR-6
             </h3>
-            <table className="gov-table">
-              <tbody>
-                <tr>
-                  <td className="font-medium">GSTIN</td>
-                  <td>27AABCU9603R1ZM</td>
-                </tr>
-                <tr>
-                  <td className="font-medium">Tax Period</td>
-                  <td>{period}</td>
-                </tr>
-                <tr>
-                  <td className="font-medium">Credit Received</td>
-                  <td>₹60,000</td>
-                </tr>
-                <tr>
-                  <td className="font-medium">Credit Distributed</td>
-                  <td>₹55,000</td>
-                </tr>
-                <tr>
-                  <td className="font-medium">No. of Recipients</td>
-                  <td>3</td>
-                </tr>
-              </tbody>
-            </table>
+            <div className="gov-table-wrap overflow-x-auto">
+              <table className="gov-table">
+                <tbody>
+                  <tr>
+                    <td className="font-medium">GSTIN</td>
+                    <td>27AABCU9603R1ZM</td>
+                  </tr>
+                  <tr>
+                    <td className="font-medium">Tax Period</td>
+                    <td>{period}</td>
+                  </tr>
+                  <tr>
+                    <td className="font-medium">Credit Received</td>
+                    <td>₹60,000</td>
+                  </tr>
+                  <tr>
+                    <td className="font-medium">Credit Distributed</td>
+                    <td>₹55,000</td>
+                  </tr>
+                  <tr>
+                    <td className="font-medium">No. of Recipients</td>
+                    <td>3</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
           <div className="bg-white border border-gov-border shadow-xs rounded-sm p-4">
             <h3 className="font-semibold text-gov-navy mb-3">Filing Mode</h3>
-            <div className="flex gap-4 mb-4">
-              <label
-                htmlFor="field-19"
-                className="flex items-center gap-2 text-sm cursor-pointer"
-              >
+            <div className="flex flex-wrap gap-4 mb-4">
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
                 <input type="radio" name="filing" defaultChecked />{" "}
                 <span>EVC (Electronic Verification Code)</span>
               </label>
-              <label
-                htmlFor="field-20"
-                className="flex items-center gap-2 text-sm cursor-pointer"
-              >
+              <label className="flex items-center gap-2 text-sm cursor-pointer">
                 <input type="radio" name="filing" />{" "}
                 <span>DSC (Digital Signature Certificate)</span>
               </label>

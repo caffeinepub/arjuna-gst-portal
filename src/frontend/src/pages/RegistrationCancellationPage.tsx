@@ -1,6 +1,14 @@
+import PageStepper from "@/components/common/PageStepper";
 import PageTitle from "@/components/common/PageTitle";
 import { AlertTriangle, Send } from "lucide-react";
 import { useState } from "react";
+
+const STEPS = [
+  { label: "Basic Details" },
+  { label: "Reason & Date" },
+  { label: "Stock Details" },
+  { label: "Declaration & Submit" },
+];
 
 const reasons = [
   "Business has been discontinued",
@@ -49,28 +57,7 @@ export default function RegistrationCancellationPage() {
         e-Way Bills. Ensure all pending returns are filed before applying.
       </div>
 
-      {/* Steps */}
-      <div className="flex gap-0 mb-6 overflow-x-auto">
-        {[
-          "Basic Details",
-          "Reason & Date",
-          "Stock Details",
-          "Declaration & Submit",
-        ].map((s, i) => (
-          <div
-            key={s}
-            className={`flex-1 text-center py-2 text-xs font-semibold border whitespace-nowrap ${
-              step === i + 1
-                ? "bg-gov-accent text-white border-gov-accent"
-                : step > i + 1
-                  ? "bg-green-600 text-white border-green-600"
-                  : "bg-gov-light text-gov-navy border-gov-border"
-            }`}
-          >
-            {i + 1}. {s}
-          </div>
-        ))}
-      </div>
+      <PageStepper steps={STEPS} currentStep={step} />
 
       {submitted ? (
         <div className="bg-white border border-gov-border shadow-xs rounded-sm p-8 text-center">
@@ -103,12 +90,9 @@ export default function RegistrationCancellationPage() {
               </div>
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label
-                    htmlFor="field-1"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     GSTIN
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
                     defaultValue="27AABCU9603R1ZX"
@@ -116,12 +100,9 @@ export default function RegistrationCancellationPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-2"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Legal Name
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm bg-gray-50"
                     defaultValue="ABC Enterprises"
@@ -129,12 +110,9 @@ export default function RegistrationCancellationPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-3"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Trade Name
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm bg-gray-50"
                     defaultValue="ABC Traders"
@@ -142,12 +120,9 @@ export default function RegistrationCancellationPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-4"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Registration Date
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm bg-gray-50"
                     defaultValue="01-Jul-2017"
@@ -155,24 +130,18 @@ export default function RegistrationCancellationPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-5"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Type of Cancellation <span className="text-red-500">*</span>
-                  </label>
+                  </p>
                   <select className="w-full border border-gov-border rounded px-3 py-2 text-sm">
                     <option>Voluntary (by Taxpayer)</option>
                     <option>Suo-Moto (by Tax Officer)</option>
                   </select>
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-6"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Last Tax Period Filed
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
                     defaultValue="July 2024"
@@ -193,13 +162,10 @@ export default function RegistrationCancellationPage() {
               </div>
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="md:col-span-2">
-                  <label
-                    htmlFor="field-7"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Reason for Cancellation{" "}
                     <span className="text-red-500">*</span>
-                  </label>
+                  </p>
                   <select
                     value={reason}
                     onChange={(e) => setReason(e.target.value)}
@@ -212,13 +178,10 @@ export default function RegistrationCancellationPage() {
                   </select>
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-8"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
-                    Desired Effective Date of Cancellation{" "}
+                  <p className="text-xs font-medium text-gov-text mb-1">
+                    Desired Effective Date{" "}
                     <span className="text-red-500">*</span>
-                  </label>
+                  </p>
                   <input
                     type="date"
                     value={effectiveDate}
@@ -227,12 +190,9 @@ export default function RegistrationCancellationPage() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-9"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Date of Cancellation Order (if Suo-Moto)
-                  </label>
+                  </p>
                   <input
                     type="date"
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -240,12 +200,9 @@ export default function RegistrationCancellationPage() {
                 </div>
                 {reason && (
                   <div className="md:col-span-2">
-                    <label
-                      htmlFor="field-10"
-                      className="block text-xs font-medium text-gov-text mb-1"
-                    >
+                    <p className="text-xs font-medium text-gov-text mb-1">
                       Additional Details
-                    </label>
+                    </p>
                     <textarea
                       rows={3}
                       className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -270,16 +227,12 @@ export default function RegistrationCancellationPage() {
                 <p className="text-xs text-gov-muted mb-4">
                   Provide details of inputs, semi-finished and finished goods,
                   capital goods held as on the effective date of cancellation.
-                  ITC on these will need to be reversed.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
                   <div>
-                    <label
-                      htmlFor="field-11"
-                      className="block text-xs font-medium text-gov-text mb-1"
-                    >
+                    <p className="text-xs font-medium text-gov-text mb-1">
                       Inputs / Raw Materials (₹)
-                    </label>
+                    </p>
                     <input
                       type="number"
                       className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -291,12 +244,9 @@ export default function RegistrationCancellationPage() {
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="field-12"
-                      className="block text-xs font-medium text-gov-text mb-1"
-                    >
+                    <p className="text-xs font-medium text-gov-text mb-1">
                       Capital Goods (₹)
-                    </label>
+                    </p>
                     <input
                       type="number"
                       className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -311,12 +261,9 @@ export default function RegistrationCancellationPage() {
                     />
                   </div>
                   <div>
-                    <label
-                      htmlFor="field-13"
-                      className="block text-xs font-medium text-gov-text mb-1"
-                    >
+                    <p className="text-xs font-medium text-gov-text mb-1">
                       Finished Goods (₹)
-                    </label>
+                    </p>
                     <input
                       type="number"
                       className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -335,40 +282,42 @@ export default function RegistrationCancellationPage() {
                   <h3 className="text-xs font-bold text-gov-navy mb-2">
                     ITC Reversal Calculation (@ 18%)
                   </h3>
-                  <table className="w-full text-sm">
-                    <tbody>
-                      <tr className="border-b border-gov-border">
-                        <td className="py-1 text-gov-text">Tax on Inputs</td>
-                        <td className="text-right font-medium">
-                          ₹{taxOnInputs.toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                      <tr className="border-b border-gov-border">
-                        <td className="py-1 text-gov-text">
-                          Tax on Capital Goods
-                        </td>
-                        <td className="text-right font-medium">
-                          ₹{taxOnCapital.toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                      <tr className="border-b border-gov-border">
-                        <td className="py-1 text-gov-text">
-                          Tax on Finished Goods
-                        </td>
-                        <td className="text-right font-medium">
-                          ₹{taxOnFinished.toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                      <tr>
-                        <td className="py-1 font-bold text-gov-navy">
-                          Total ITC to Reverse
-                        </td>
-                        <td className="text-right font-bold text-red-600">
-                          ₹{totalTax.toLocaleString("en-IN")}
-                        </td>
-                      </tr>
-                    </tbody>
-                  </table>
+                  <div className="gov-table-wrap overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <tbody>
+                        <tr className="border-b border-gov-border">
+                          <td className="py-1 text-gov-text">Tax on Inputs</td>
+                          <td className="text-right font-medium">
+                            ₹{taxOnInputs.toLocaleString("en-IN")}
+                          </td>
+                        </tr>
+                        <tr className="border-b border-gov-border">
+                          <td className="py-1 text-gov-text">
+                            Tax on Capital Goods
+                          </td>
+                          <td className="text-right font-medium">
+                            ₹{taxOnCapital.toLocaleString("en-IN")}
+                          </td>
+                        </tr>
+                        <tr className="border-b border-gov-border">
+                          <td className="py-1 text-gov-text">
+                            Tax on Finished Goods
+                          </td>
+                          <td className="text-right font-medium">
+                            ₹{taxOnFinished.toLocaleString("en-IN")}
+                          </td>
+                        </tr>
+                        <tr>
+                          <td className="py-1 font-bold text-gov-navy">
+                            Total ITC to Reverse
+                          </td>
+                          <td className="text-right font-bold text-red-600">
+                            ₹{totalTax.toLocaleString("en-IN")}
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
                 </div>
               </div>
             </>
@@ -394,10 +343,7 @@ export default function RegistrationCancellationPage() {
                     Total ITC to Reverse: ₹{totalTax.toLocaleString("en-IN")}
                   </p>
                 </div>
-                <label
-                  htmlFor="field-14"
-                  className="flex items-start gap-2 text-sm cursor-pointer"
-                >
+                <label className="flex items-start gap-2 text-sm cursor-pointer">
                   <input
                     type="checkbox"
                     className="mt-0.5"
@@ -407,28 +353,19 @@ export default function RegistrationCancellationPage() {
                   <span>
                     I hereby declare that the information furnished in this
                     application is true and correct to the best of my knowledge
-                    and belief, and I am authorized to submit this application.
+                    and belief.
                   </span>
                 </label>
                 <div>
-                  <label
-                    htmlFor="field-15"
-                    className="block text-xs font-medium text-gov-text mb-2"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-2">
                     Verification Method
-                  </label>
-                  <div className="flex gap-4">
-                    <label
-                      htmlFor="field-16"
-                      className="flex items-center gap-2 text-sm"
-                    >
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    <label className="flex items-center gap-2 text-sm">
                       <input type="radio" name="verify" defaultChecked /> EVC
                       (OTP based)
                     </label>
-                    <label
-                      htmlFor="field-17"
-                      className="flex items-center gap-2 text-sm"
-                    >
+                    <label className="flex items-center gap-2 text-sm">
                       <input type="radio" name="verify" /> DSC (Digital
                       Signature)
                     </label>

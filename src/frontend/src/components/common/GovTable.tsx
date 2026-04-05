@@ -1,3 +1,5 @@
+import ScrollableTable from "./ScrollableTable";
+
 interface Column<T> {
   key: keyof T | string;
   label: string;
@@ -17,7 +19,7 @@ export default function GovTable<T extends { id?: string | number }>({
   emptyMessage = "No records found.",
 }: GovTableProps<T>) {
   return (
-    <div className="overflow-x-auto">
+    <ScrollableTable>
       <table className="gov-table">
         <thead>
           <tr>
@@ -62,6 +64,6 @@ export default function GovTable<T extends { id?: string | number }>({
           )}
         </tbody>
       </table>
-    </div>
+    </ScrollableTable>
   );
 }

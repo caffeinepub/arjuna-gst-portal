@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useState } from "react";
 import { toast } from "sonner";
+import PageStepper from "../components/common/PageStepper";
 import PageTitle from "../components/common/PageTitle";
 import SectionCard from "../components/common/SectionCard";
 import { useAuthStore } from "../stores/authStore";
@@ -28,6 +29,13 @@ const supportingDocList = [
   "Board resolution / Consent letter",
   "Affidavit on stamp paper",
   "Bank statement",
+];
+
+const STEPS = [
+  { label: "Select Category" },
+  { label: "Select Fields" },
+  { label: "New Values" },
+  { label: "Verification" },
 ];
 
 function generateARN() {
@@ -99,38 +107,7 @@ export default function AmendRegistration() {
         subtitle="Amend core or non-core details of your GST registration"
       />
 
-      {/* Step Indicator */}
-      <div className="flex items-center mb-6 bg-white border border-gov-border rounded-sm p-3 overflow-x-auto">
-        {["Select Category", "Select Fields", "New Values", "Verification"].map(
-          (s, i) => (
-            <div key={s} className="flex items-center flex-shrink-0">
-              <div
-                className={`flex items-center gap-1 px-2 py-1 rounded text-xs font-medium ${
-                  step === i + 1
-                    ? "bg-gov-teal text-white"
-                    : step > i + 1
-                      ? "text-green-700"
-                      : "text-gov-muted"
-                }`}
-              >
-                <span
-                  className={`w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold border-2 ${
-                    step === i + 1
-                      ? "border-white bg-white text-gov-teal"
-                      : step > i + 1
-                        ? "border-green-600 text-green-600"
-                        : "border-gov-border text-gov-muted"
-                  }`}
-                >
-                  {step > i + 1 ? "✓" : i + 1}
-                </span>
-                {s}
-              </div>
-              {i < 3 && <div className="mx-1 text-gov-border">›</div>}
-            </div>
-          ),
-        )}
-      </div>
+      <PageStepper steps={STEPS} currentStep={step} />
 
       {step === 1 && (
         <SectionCard title="Step 1: Select Amendment Category">
@@ -139,7 +116,7 @@ export default function AmendRegistration() {
             <strong>Legal Name:</strong>{" "}
             {user?.businessName || "Sharma Traders & Co."}
           </div>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button
               type="button"
               onClick={() => setCategory("core")}
@@ -195,7 +172,7 @@ export default function AmendRegistration() {
           <div className="flex gap-3 mt-4">
             <Button
               onClick={() => {
-                if (!category) {
+                if (!category || false) {
                   toast.error("Please select amendment category");
                   return;
                 }
@@ -212,7 +189,9 @@ export default function AmendRegistration() {
 
       {step === 2 && (
         <SectionCard
-          title={`Step 2: Select Fields to Amend (${category === "core" ? "Core" : "Non-Core"})`}
+          title={`Step 2: Select Fields to Amend (${
+            category === "core" ? "Core" : "Non-Core"
+          })`}
         >
           <div className="space-y-2">
             {(category === "core" ? coreFields : nonCoreFields).map((f, i) => (
@@ -268,12 +247,12 @@ export default function AmendRegistration() {
               <div key={f}>
                 <label
                   className="text-xs font-semibold text-gov-text block mb-1"
-                  htmlFor="amendr-1-f-new-value"
+                  htmlFor={`amend-val-${f}`}
                 >
                   {f} - New Value <span className="text-red-500">*</span>
                 </label>
                 <input
-                  id="amendr-1-f-new-value"
+                  id={`amend-val-${f}`}
                   value={newValues[f] || ""}
                   onChange={(e) =>
                     setNewValues({ ...newValues, [f]: e.target.value })
@@ -289,7 +268,7 @@ export default function AmendRegistration() {
             <p className="text-xs font-semibold text-gov-navy mb-2">
               Supporting Documents
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {supportingDocList.map((doc, i) => (
                 <div
                   key={doc}
@@ -342,7 +321,7 @@ export default function AmendRegistration() {
             <p className="text-xs font-semibold text-gov-navy mb-2">
               Select Verification Method
             </p>
-            <div className="flex gap-4">
+            <div className="flex flex-wrap gap-4">
               {[
                 "EVC (OTP on Registered Mobile)",
                 "DSC (Digital Signature)",
@@ -350,7 +329,6 @@ export default function AmendRegistration() {
                 <label
                   key={m}
                   className="flex items-center gap-2 cursor-pointer text-sm"
-                  htmlFor="amendr-2-setverificationmetho"
                 >
                   <input
                     type="radio"
@@ -378,18 +356,18 @@ export default function AmendRegistration() {
               </Button>
               <div>
                 <label
-                  htmlFor="amendr-2-setverificationmetho"
+                  htmlFor="amend-otp"
                   className="text-xs font-semibold text-gov-text block mb-1"
                 >
                   Enter OTP <span className="text-red-500">*</span>
                 </label>
                 <input
-                  id="amendr-2-setverificationmetho"
+                  id="amend-otp"
                   value={otp}
                   onChange={(e) => setOtp(e.target.value)}
                   placeholder="Enter 6-digit OTP"
                   maxLength={6}
-                  className="w-48 border border-gov-border rounded px-3 py-2 text-sm"
+                  className="w-full sm:w-48 border border-gov-border rounded px-3 py-2 text-sm"
                   data-ocid="amend.otp_input"
                 />
               </div>

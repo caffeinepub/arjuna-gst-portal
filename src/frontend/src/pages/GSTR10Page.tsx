@@ -1,6 +1,14 @@
+import PageStepper from "@/components/common/PageStepper";
 import PageTitle from "@/components/common/PageTitle";
 import { AlertTriangle, Send } from "lucide-react";
 import { useState } from "react";
+
+const STEPS = [
+  { label: "Registration Details" },
+  { label: "Stock on Hand" },
+  { label: "Tax Computation" },
+  { label: "Declaration" },
+];
 
 export default function GSTR10Page() {
   const [step, setStep] = useState(1);
@@ -34,28 +42,7 @@ export default function GSTR10Page() {
         order. Failure to file will result in best judgment assessment.
       </div>
 
-      {/* Steps */}
-      <div className="flex gap-0 mb-6">
-        {[
-          "Registration Details",
-          "Stock on Hand",
-          "Tax Computation",
-          "Declaration",
-        ].map((s, i) => (
-          <div
-            key={s}
-            className={`flex-1 text-center py-2 text-xs font-semibold border ${
-              step === i + 1
-                ? "bg-gov-accent text-white border-gov-accent"
-                : step > i + 1
-                  ? "bg-green-600 text-white border-green-600"
-                  : "bg-gov-light text-gov-navy border-gov-border"
-            }`}
-          >
-            {i + 1}. {s}
-          </div>
-        ))}
-      </div>
+      <PageStepper steps={STEPS} currentStep={step} />
 
       {submitted ? (
         <div className="bg-white border border-gov-border shadow-xs rounded-sm p-8 text-center">
@@ -86,39 +73,29 @@ export default function GSTR10Page() {
                 </h2>
               </div>
               <div className="p-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+                {[
+                  { label: "GSTIN", value: "27AABCU9603R1ZX", readOnly: true },
+                  {
+                    label: "Legal Name",
+                    value: "ABC Enterprises",
+                    readOnly: true,
+                  },
+                ].map((f) => (
+                  <div key={f.label}>
+                    <p className="text-xs font-medium text-gov-text mb-1">
+                      {f.label}
+                    </p>
+                    <input
+                      className="w-full border border-gov-border rounded px-3 py-2 text-sm"
+                      defaultValue={f.value}
+                      readOnly={f.readOnly}
+                    />
+                  </div>
+                ))}
                 <div>
-                  <label
-                    htmlFor="field-1"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
-                    GSTIN
-                  </label>
-                  <input
-                    className="w-full border border-gov-border rounded px-3 py-2 text-sm"
-                    defaultValue="27AABCU9603R1ZX"
-                    readOnly
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="field-2"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
-                    Legal Name
-                  </label>
-                  <input
-                    className="w-full border border-gov-border rounded px-3 py-2 text-sm bg-gray-50"
-                    defaultValue="ABC Enterprises"
-                    readOnly
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="field-3"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Date of Cancellation Order
-                  </label>
+                  </p>
                   <input
                     type="date"
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -126,12 +103,9 @@ export default function GSTR10Page() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-4"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Effective Date of Cancellation
-                  </label>
+                  </p>
                   <input
                     type="date"
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
@@ -139,24 +113,18 @@ export default function GSTR10Page() {
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-5"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Last Return Filed (GSTIN)
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
                     defaultValue="July 2024 (GSTR-3B)"
                   />
                 </div>
                 <div>
-                  <label
-                    htmlFor="field-6"
-                    className="block text-xs font-medium text-gov-text mb-1"
-                  >
+                  <p className="text-xs font-medium text-gov-text mb-1">
                     Bank Account (for refund if any)
-                  </label>
+                  </p>
                   <input
                     className="w-full border border-gov-border rounded px-3 py-2 text-sm"
                     placeholder="Account No."
@@ -178,7 +146,7 @@ export default function GSTR10Page() {
               <div className="p-4">
                 <p className="text-xs text-gov-muted mb-4">
                   Enter the value of goods held in stock on the effective date
-                  of cancellation. Tax needs to be paid on these goods.
+                  of cancellation.
                 </p>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   {[
@@ -188,12 +156,9 @@ export default function GSTR10Page() {
                     { label: "Finished Goods", key: "finishedGoods" },
                   ].map((f) => (
                     <div key={f.key}>
-                      <label
-                        htmlFor="field-7"
-                        className="block text-xs font-medium text-gov-text mb-1"
-                      >
+                      <p className="text-xs font-medium text-gov-text mb-1">
                         {f.label} (Value ₹)
-                      </label>
+                      </p>
                       <input
                         type="number"
                         value={stock[f.key as keyof typeof stock]}
@@ -224,44 +189,46 @@ export default function GSTR10Page() {
                 </h2>
               </div>
               <div className="p-4">
-                <table className="w-full text-sm">
-                  <thead className="bg-gov-light">
-                    <tr>
-                      <th className="text-left px-3 py-2">Particulars</th>
-                      <th className="text-right px-3 py-2">Amount (₹)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr className="border-b border-gov-border">
-                      <td className="px-3 py-2">Total value of stock</td>
-                      <td className="text-right px-3 py-2">
-                        {totalStock.toLocaleString("en-IN")}
-                      </td>
-                    </tr>
-                    <tr className="border-b border-gov-border">
-                      <td className="px-3 py-2">
-                        Tax payable (@ 18% on stock value)
-                      </td>
-                      <td className="text-right px-3 py-2 text-red-600 font-medium">
-                        {taxPayable.toLocaleString("en-IN")}
-                      </td>
-                    </tr>
-                    <tr className="border-b border-gov-border">
-                      <td className="px-3 py-2">
-                        ITC to be reversed (on eligible goods)
-                      </td>
-                      <td className="text-right px-3 py-2 text-orange-700">
-                        -{itcReversed.toLocaleString("en-IN")}
-                      </td>
-                    </tr>
-                    <tr className="bg-gov-light font-bold">
-                      <td className="px-3 py-2">Net Tax Payable</td>
-                      <td className="text-right px-3 py-2 text-gov-accent">
-                        ₹{netPayable.toLocaleString("en-IN")}
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
+                <div className="gov-table-wrap overflow-x-auto">
+                  <table className="w-full text-sm">
+                    <thead className="bg-gov-light">
+                      <tr>
+                        <th className="text-left px-3 py-2">Particulars</th>
+                        <th className="text-right px-3 py-2">Amount (₹)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-b border-gov-border">
+                        <td className="px-3 py-2">Total value of stock</td>
+                        <td className="text-right px-3 py-2">
+                          {totalStock.toLocaleString("en-IN")}
+                        </td>
+                      </tr>
+                      <tr className="border-b border-gov-border">
+                        <td className="px-3 py-2">
+                          Tax payable (@ 18% on stock value)
+                        </td>
+                        <td className="text-right px-3 py-2 text-red-600 font-medium">
+                          {taxPayable.toLocaleString("en-IN")}
+                        </td>
+                      </tr>
+                      <tr className="border-b border-gov-border">
+                        <td className="px-3 py-2">
+                          ITC to be reversed (on eligible goods)
+                        </td>
+                        <td className="text-right px-3 py-2 text-orange-700">
+                          -{itcReversed.toLocaleString("en-IN")}
+                        </td>
+                      </tr>
+                      <tr className="bg-gov-light font-bold">
+                        <td className="px-3 py-2">Net Tax Payable</td>
+                        <td className="text-right px-3 py-2 text-gov-accent">
+                          ₹{netPayable.toLocaleString("en-IN")}
+                        </td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
               </div>
             </>
           )}
@@ -286,10 +253,7 @@ export default function GSTR10Page() {
                     Net Payable: ₹{netPayable.toLocaleString("en-IN")}
                   </p>
                 </div>
-                <label
-                  htmlFor="field-8"
-                  className="flex items-start gap-2 text-sm cursor-pointer"
-                >
+                <label className="flex items-start gap-2 text-sm cursor-pointer">
                   <input
                     type="checkbox"
                     className="mt-0.5"
@@ -302,16 +266,10 @@ export default function GSTR10Page() {
                   </span>
                 </label>
                 <div className="flex gap-4">
-                  <label
-                    htmlFor="field-9"
-                    className="flex items-center gap-2 text-sm"
-                  >
+                  <label className="flex items-center gap-2 text-sm">
                     <input type="radio" name="verify" defaultChecked /> EVC
                   </label>
-                  <label
-                    htmlFor="field-10"
-                    className="flex items-center gap-2 text-sm"
-                  >
+                  <label className="flex items-center gap-2 text-sm">
                     <input type="radio" name="verify" /> DSC
                   </label>
                 </div>
